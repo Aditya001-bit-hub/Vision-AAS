@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VISIONAAS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0a0e27;
+            color: #ffffff;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .app-container {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: #0f1422;
+            border-bottom: 1px solid #1a1f35;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #10b981;
+        }
+
+        .logo-icon {
+            width: 24px;
+            height: 24px;
+            background: #10b981;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .version {
+            color: #6b7280;
+            font-size: 14px;
+            margin-left: 20px;
+        }
+
+        .threat-banner {
+            background: #dc2626;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: #0f1422;
+            border-right: 1px solid #1a1f35;
+            padding: 80px 0 20px 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 24px;
+            color: #9ca3af;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-item:hover {
+            background: #1a1f35;
+            color: #ffffff;
+        }
+
+        .nav-item.active {
+            background: #10b981;
+            color: #ffffff;
+        }
+
+        .nav-icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        .network-status {
+            margin-top: auto;
+            padding: 20px 24px;
+            border-top: 1px solid #1a1f35;
+        }
+
+        .network-status-label {
+            color: #6b7280;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .network-status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 80px 40px 40px 40px;
+            overflow-y: auto;
+            background: #0a0e27;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .page-subtitle {
+            color: #6b7280;
+            font-size: 16px;
+            margin-bottom: 40px;
+        }
+
+        /* Dashboard */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .metric-card {
+            background: #0f1422;
+            border: 1px solid #1a1f35;
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .metric-label {
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .metric-value {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .metric-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 16px;
+        }
+
+        .metric-icon.green {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+        }
+
+        .metric-icon.blue {
+            background: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: #0f1422;
+            border: 1px solid #1a1f35;
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .card-link {
+            color: #10b981;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6b7280;
+        }
+
+        /* Chart */
+        .chart-container {
+            height: 200px;
+            display: flex;
+            align-items: flex-end;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .chart-bar {
+            flex: 1;
+            background: #10b981;
+            border-radius: 4px 4px 0 0;
+            min-height: 20px;
+            position: relative;
+        }
+
+        .chart-label {
+            position: absolute;
+            bottom: -20px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 11px;
+            color: #6b7280;
+        }
+
+        /* New Scan Form */
+        .form-section {
+            margin-bottom: 32px;
+        }
+
+        .form-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #9ca3af;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .input-field {
+            flex: 1;
+            background: #0f1422;
+            border: 1px solid #1a1f35;
+            border-radius: 8px;
+            padding: 14px 16px;
+            color: #ffffff;
+            font-size: 14px;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #10b981;
+        }
+
+        .input-field::placeholder {
+            color: #6b7280;
+        }
+
+        .string-btn {
+            background: #1a1f35;
+            border: 1px solid #1a1f35;
+            border-radius: 8px;
+            padding: 14px 20px;
+            color: #9ca3af;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .scope-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .scope-option {
+            background: #0f1422;
+            border: 1px solid #1a1f35;
+            border-radius: 8px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .scope-option:hover {
+            border-color: #10b981;
+        }
+
+        .scope-option.active {
+            background: #10b981;
+            border-color: #10b981;
+        }
+
+        .scope-option.active::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .scope-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .scope-desc {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .scope-option.active .scope-desc {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Slider */
+        .slider-container {
+            background: #0f1422;
+            border: 1px solid #1a1f35;
+            border-radius: 8px;
+            padding: 24px;
+        }
+
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .slider-wrapper {
+            position: relative;
+            height: 40px;
+        }
+
+        .slider-track {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: #1a1f35;
+            transform: translateY(-50%);
+            border-radius: 2px;
+        }
+
+        .slider-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: #10b981;
+            border-radius: 2px;
+            transition: width 0.3s;
+        }
+
+        .slider-handle {
+            position: absolute;
+            top: 50%;
+            width: 20px;
+            height: 20px;
+            background: #10b981;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            cursor: grab;
+            transition: left 0.3s;
+        }
+
+        .slider-handle:active {
+            cursor: grabbing;
+        }
+
+        .initiate-btn {
+            width: 100%;
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 32px;
+            transition: background 0.2s;
+        }
+
+        .initiate-btn:hover {
+            background: #059669;
+        }
+
+        .initiate-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* History Table */
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: #0f1422;
+            border: 1px solid #1a1f35;
+            border-radius: 8px;
+            padding: 10px 16px;
+            gap: 12px;
+            width: 300px;
+        }
+
+        .search-box input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 14px;
+        }
+
+        .search-box input:focus {
+            outline: none;
+        }
+
+        .search-box input::placeholder {
+            color: #6b7280;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table th {
+            text-align: left;
+            padding: 12px 16px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #6b7280;
+            border-bottom: 1px solid #1a1f35;
+        }
+
+        .table td {
+            padding: 16px;
+            border-bottom: 1px solid #1a1f35;
+            font-size: 14px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-badge.success {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+        }
+
+        .status-badge.pending {
+            background: rgba(251, 191, 36, 0.1);
+            color: #fbbf24;
+        }
+
+        .action-btn {
+            background: #1a1f35;
+            border: 1px solid #1a1f35;
+            border-radius: 6px;
+            padding: 6px 12px;
+            color: #9ca3af;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .action-btn:hover {
+            border-color: #10b981;
+            color: #10b981;
+        }
+
+        /* Footer */
+        .footer {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            color: #6b7280;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* System Output Console */
+        .console-container {
+            margin-top: 32px;
+            background: #0f1422;
+            border: 1px solid #1a1f35;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .console-header {
+            background: #1a1f35;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1a1f35;
+        }
+
+        .console-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #9ca3af;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .console-controls {
+            display: flex;
+            gap: 8px;
+        }
+
+        .console-btn {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+        }
+
+        .console-content {
+            background: #0a0e27;
+            padding: 20px;
+            height: 400px;
+            overflow-y: auto;
+            font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .console-line {
+            margin-bottom: 4px;
+            word-wrap: break-word;
+        }
+
+        .console-prompt {
+            color: #10b981;
+            margin-right: 8px;
+        }
+
+        .console-timestamp {
+            color: #6b7280;
+            margin-right: 8px;
+        }
+
+        .console-message {
+            color: #ffffff;
+        }
+
+        .console-message.warning {
+            color: #fbbf24;
+        }
+
+        .console-message.error {
+            color: #ef4444;
+        }
+
+        .console-message.success {
+            color: #10b981;
+        }
+
+        .console-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .console-content::-webkit-scrollbar-track {
+            background: #0f1422;
+        }
+
+        .console-content::-webkit-scrollbar-thumb {
+            background: #1a1f35;
+            border-radius: 4px;
+        }
+
+        .console-content::-webkit-scrollbar-thumb:hover {
+            background: #2a2f45;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div style="display: flex; align-items: center;">
+            <div class="logo">
+                <div class="logo-icon">✓</div>
+                VISIONAAS
+            </div>
+            <span class="version">> sys.v1.0.4-stable</span>
+        </div>
+        <div class="threat-banner">
+            ⚡ THREAT LEVEL: ELEVATED
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <a class="nav-item active" onclick="showPage('dashboard')">
+                <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                </svg>
+                Dashboard
+            </a>
+            <a class="nav-item" onclick="showPage('new-scan')">
+                <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+                New Scan
+            </a>
+            <a class="nav-item" onclick="showPage('history')">
+                <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                History
+            </a>
+            <div class="network-status">
+                <div class="network-status-label">NETWORK STATUS</div>
+                <div class="network-status-indicator">
+                    <div class="status-dot"></div>
+                    <span style="color: #10b981; font-size: 12px;">Active</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Dashboard Page -->
+            <div id="dashboard-page">
+                <h1 class="page-title">OPERATIONAL OVERVIEW</h1>
+                <p class="page-subtitle">Real-time intelligence gathering statistics.</p>
+
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-label">TOTAL SCANS</div>
+                        <div class="metric-value" id="total-scans">0</div>
+                        <div class="metric-icon green">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">ACTIVE OPERATIONS</div>
+                        <div class="metric-value" id="active-ops">0</div>
+                        <div class="metric-icon blue">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">THREATS DETECTED</div>
+                        <div class="metric-value" id="threats">0</div>
+                        <div class="metric-icon green">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">RECENT OPERATIONS</div>
+                            <a href="#" class="card-link" onclick="showPage('history'); return false;">VIEW ALL →</a>
+                        </div>
+                        <div id="recent-operations" class="empty-state">
+                            No operations recorded. Start a new scan.
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">THREAT VOLUME</div>
+                        </div>
+                        <div class="chart-container" id="threat-chart">
+                            <div class="chart-bar" style="height: 20%;">
+                                <div class="chart-label">Mon</div>
+                            </div>
+                            <div class="chart-bar" style="height: 30%;">
+                                <div class="chart-label">Tue</div>
+                            </div>
+                            <div class="chart-bar" style="height: 25%;">
+                                <div class="chart-label">Wed</div>
+                            </div>
+                            <div class="chart-bar" style="height: 35%;">
+                                <div class="chart-label">Thu</div>
+                            </div>
+                            <div class="chart-bar" style="height: 81%;">
+                                <div class="chart-label">Fri</div>
+                            </div>
+                            <div class="chart-bar" style="height: 94%;">
+                                <div class="chart-label">Sat</div>
+                            </div>
+                            <div class="chart-bar" style="height: 40%;">
+                                <div class="chart-label">Sun</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New Scan Page -->
+            <div id="new-scan-page" class="hidden">
+                <h1 class="page-title">INITIATE SCAN</h1>
+                <p class="page-subtitle">Configure target parameters for intelligence gathering.</p>
+
+                <div class="form-section">
+                    <div class="form-label">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                        TARGET IDENTIFIER
+                    </div>
+                    <div class="input-group">
+                        <input type="text" class="input-field" id="target-input" placeholder="e.g. 'Silk Road', 'Bitcoin wallet', 'Username'">
+                        <button class="string-btn">STRING</button>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="form-label">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        SEARCH SCOPE
+                    </div>
+                    <div class="scope-options">
+                        <div class="scope-option" onclick="selectScope('surface')">
+                            <div class="scope-title">Surface Web</div>
+                            <div class="scope-desc">Public indexes, social media.</div>
+                        </div>
+                        <div class="scope-option" onclick="selectScope('dark')">
+                            <div class="scope-title">Dark Web</div>
+                            <div class="scope-desc">Onion services, marketplaces.</div>
+                        </div>
+                        <div class="scope-option active" onclick="selectScope('full')">
+                            <div class="scope-title">Full Spectrum</div>
+                            <div class="scope-desc">Comprehensive analysis.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="form-label">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        ANALYSIS DEPTH
+                    </div>
+                    <div class="slider-container">
+                        <div class="slider-labels">
+                            <span>LEVEL 1: RAPID</span>
+                            <span>LEVEL 2: STANDARD</span>
+                            <span>LEVEL 3: DEEP</span>
+                        </div>
+                        <div class="slider-wrapper">
+                            <div class="slider-track">
+                                <div class="slider-fill" id="slider-fill" style="width: 0%;"></div>
+                            </div>
+                            <div class="slider-handle" id="slider-handle" style="left: 0%;" onmousedown="startDrag(event)"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="initiate-btn" onclick="initiateScan()" id="initiate-btn">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                    INITIALIZE OPERATION
+                </button>
+
+                <div class="console-container" id="console-container" style="display: none;">
+                    <div class="console-header">
+                        <div class="console-title">SYSTEM OUTPUT</div>
+                        <div class="console-controls">
+                            <button class="console-btn" style="background: #ef4444;" onclick="clearConsole()" title="Clear">×</button>
+                        </div>
+                    </div>
+                    <div class="console-content" id="console-content"></div>
+                </div>
+            </div>
+
+            <!-- History Page -->
+            <div id="history-page" class="hidden">
+                <h1 class="page-title">OPERATION HISTORY</h1>
+                <p class="page-subtitle">Archive of all past intelligence gathering missions.</p>
+
+                <div class="history-header">
+                    <div class="search-box">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                        <input type="text" placeholder="Search logs..." id="history-search">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+                        </svg>
+                    </div>
+                    <button onclick="deleteAllHistory()" style="background: #dc2626; color: white; border: none; border-radius: 8px; padding: 10px 20px; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                        </svg>
+                        DELETE ALL
+                    </button>
+                </div>
+
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>TARGET</th>
+                            <th>PARAMETERS</th>
+                            <th>DATE</th>
+                            <th>STATUS</th>
+                            <th>ACTION</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-table-body">
+                        <tr>
+                            <td colspan="6" style="text-align: center; padding: 60px 20px; color: #6b7280;">
+                                No history records found in the database.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        Made with Replit x
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:3000';
+        let currentScope = 'full';
+        let currentDepth = 1;
+        let isDragging = false;
+
+        function showPage(page) {
+            document.querySelectorAll('[id$="-page"]').forEach(p => p.classList.add('hidden'));
+            document.getElementById(page + '-page').classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            event.target.closest('.nav-item').classList.add('active');
+
+            if (page === 'dashboard') {
+                loadDashboard();
+            } else if (page === 'history') {
+                loadHistory();
+            }
+        }
+
+        function selectScope(scope) {
+            currentScope = scope;
+            document.querySelectorAll('.scope-option').forEach(opt => opt.classList.remove('active'));
+            event.target.closest('.scope-option').classList.add('active');
+        }
+
+        function startDrag(e) {
+            isDragging = true;
+            document.addEventListener('mousemove', drag);
+            document.addEventListener('mouseup', stopDrag);
+        }
+
+        function drag(e) {
+            if (!isDragging) return;
+            const slider = document.querySelector('.slider-wrapper');
+            const rect = slider.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const percentage = Math.max(0, Math.min(100, (x / rect.width) * 100));
+            
+            let level = 1;
+            if (percentage > 66) level = 3;
+            else if (percentage > 33) level = 2;
+            
+            currentDepth = level;
+            updateSlider(percentage, level);
+        }
+
+        function stopDrag() {
+            isDragging = false;
+            document.removeEventListener('mousemove', drag);
+            document.removeEventListener('mouseup', stopDrag);
+        }
+
+        function updateSlider(percentage, level) {
+            const handle = document.getElementById('slider-handle');
+            const fill = document.getElementById('slider-fill');
+            const positions = { 1: 0, 2: 50, 3: 100 };
+            const pos = positions[level] || 0;
+            
+            handle.style.left = pos + '%';
+            fill.style.width = pos + '%';
+        }
+
+        let eventSource = null;
+
+        function addConsoleLine(message, type = 'info') {
+            const consoleContent = document.getElementById('console-content');
+            const line = document.createElement('div');
+            line.className = 'console-line';
+            
+            const timestamp = new Date().toISOString();
+            const messageClass = type === 'warning' ? 'warning' : type === 'error' ? 'error' : type === 'success' ? 'success' : '';
+            
+            line.innerHTML = `
+                <span class="console-prompt">$</span>
+                <span class="console-timestamp">[${timestamp}]</span>
+                <span class="console-message ${messageClass}">${message}</span>
+            `;
+            
+            consoleContent.appendChild(line);
+            consoleContent.scrollTop = consoleContent.scrollHeight;
+        }
+
+        function clearConsole() {
+            document.getElementById('console-content').innerHTML = '';
+        }
+
+        async function initiateScan() {
+            const target = document.getElementById('target-input').value.trim();
+            if (!target) {
+                alert('Please enter a target identifier');
+                return;
+            }
+
+            // STEP 2: Verify Tor first
+            try {
+                const torCheck = await fetch(`${API_URL}/tor/verify`);
+                const torStatus = await torCheck.json();
+                
+                if (!torStatus.torWorking) {
+                    alert(`❌ Tor is not working!\n\n${torStatus.message}\n\nPlease ensure Tor is running:\n- Linux: sudo systemctl start tor\n- Windows: Run tor.exe\n- Mac: brew services start tor`);
+                    return;
+                }
+            } catch (err) {
+                console.warn('Tor verification failed:', err);
+                // Continue anyway, but log warning
+            }
+
+            const scope = document.querySelector('input[name="scope"]:checked')?.value || 'dark';
+            const depth = parseInt(document.getElementById('depth-slider')?.value || '2');
+
+            // STEP 4: Start crawl via API
+            try {
+                await fetch(`${API_URL}/start_crawl`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query: target, scope, depth })
+                });
+            } catch (err) {
+                console.warn('Start crawl API call failed:', err);
+            }
+
+            const btn = document.getElementById('initiate-btn');
+            const consoleContainer = document.getElementById('console-container');
+            
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading"></span> Initializing...';
+            
+            // Show console and clear it
+            consoleContainer.style.display = 'block';
+            clearConsole();
+            
+            // Close any existing event source
+            if (eventSource) {
+                eventSource.close();
+            }
+
+            // Start SSE connection for real-time logs
+            const encodedSearchTerm = encodeURIComponent(target);
+            eventSource = new EventSource(`${API_URL}/scan/logs/${encodedSearchTerm}`);
+
+            let scanThreatDetected = false;
+            let scanThreatCount = 0;
+            let scanResults = [];
+
+            eventSource.onmessage = (event) => {
+                const data = JSON.parse(event.data);
+                
+                if (data.done) {
+                    eventSource.close();
+                    btn.disabled = false;
+                    btn.innerHTML = `
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                        INITIALIZE OPERATION
+                    `;
+                    
+                    if (data.threatDetected) {
+                        scanThreatDetected = true;
+                        scanThreatCount = data.threatCount || 0;
+                    }
+
+                    if (data.results && data.results.length > 0) {
+                        scanResults = data.results;
+                        // Show download button
+                        const downloadBtn = document.createElement('button');
+                        downloadBtn.className = 'initiate-btn';
+                        downloadBtn.style.marginTop = '16px';
+                        downloadBtn.style.background = '#3b82f6';
+                        downloadBtn.innerHTML = `
+                            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                            </svg>
+                            DOWNLOAD RESULTS
+                        `;
+                        downloadBtn.onclick = () => downloadSearchResults(target);
+                        
+                        const consoleContainer = document.getElementById('console-container');
+                        const existingBtn = consoleContainer.querySelector('.download-btn-wrapper');
+                        if (!existingBtn) {
+                            const wrapper = document.createElement('div');
+                            wrapper.className = 'download-btn-wrapper';
+                            wrapper.appendChild(downloadBtn);
+                            consoleContainer.appendChild(wrapper);
+                        }
+                    }
+                    
+                    // Refresh dashboard after delay
+                    setTimeout(() => {
+                        loadDashboard();
+                        if (scanThreatDetected) {
+                            alert(`⚠️ THREAT DETECTED: ${scanThreatCount} high-risk entities found! Check the dashboard for details.`);
+                        }
+                    }, 2000);
+                    return;
+                }
+
+                // Determine message type
+                let type = 'info';
+                if (data.message.includes('⚠️') || data.message.includes('THREAT')) {
+                    type = 'warning';
+                } else if (data.message.includes('✓') || data.message.includes('successfully')) {
+                    type = 'success';
+                } else if (data.message.includes('✗') || data.message.includes('Error') || data.message.includes('Failed')) {
+                    type = 'error';
+                }
+
+                addConsoleLine(data.message, type);
+            };
+
+            eventSource.onerror = (error) => {
+                console.error('SSE error:', error);
+                addConsoleLine('Connection error. Retrying...', 'error');
+                eventSource.close();
+                btn.disabled = false;
+                btn.innerHTML = `
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                    INITIALIZE OPERATION
+                `;
+            };
+        }
+
+        function downloadResult(nodeId) {
+            window.open(`${API_URL}/download/${nodeId}`, '_blank');
+        }
+
+        function downloadSearchResults(searchTerm) {
+            const encoded = encodeURIComponent(searchTerm);
+            window.open(`${API_URL}/download/search/${encoded}`, '_blank');
+        }
+
+        async function loadDashboard() {
+            try {
+                // Use real-time stats endpoint (STEP 6)
+                const statsResponse = await fetch(`${API_URL}/stats`);
+                const stats = await statsResponse.json();
+                
+                document.getElementById('total-scans').textContent = stats.total_vendors || 0;
+                document.getElementById('active-ops').textContent = stats.recent_crawls || 0;
+                document.getElementById('threats').textContent = stats.high_risk || 0;
+                
+                // Also load nodes for recent operations
+                const response = await fetch(`${API_URL}/nodes`);
+                const nodes = await response.json();
+
+                // Update threat banner
+                const threatBanner = document.querySelector('.threat-banner');
+                if (threats > 0) {
+                    threatBanner.innerHTML = `⚠️ THREAT LEVEL: ELEVATED (${threats} threats detected)`;
+                    threatBanner.style.background = '#dc2626';
+                } else {
+                    threatBanner.innerHTML = '⚡ THREAT LEVEL: ELEVATED';
+                    threatBanner.style.background = '#dc2626';
+                }
+
+                const recentOps = nodes.slice(0, 5);
+                const recentOpsEl = document.getElementById('recent-operations');
+                if (recentOps.length === 0) {
+                    recentOpsEl.innerHTML = 'No operations recorded. Start a new scan.';
+                    recentOpsEl.className = 'empty-state';
+                } else {
+                    recentOpsEl.innerHTML = recentOps.map(node => `
+                        <div style="padding: 12px; border-bottom: 1px solid #1a1f35; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <div style="font-weight: 600; margin-bottom: 4px;">${node.title || 'Untitled'}</div>
+                                <div style="font-size: 12px; color: #6b7280;">${node.onionUrl}</div>
+                                ${node.riskLevel === 'high' ? '<span style="color: #fbbf24; font-size: 11px; margin-top: 4px; display: block;">⚠️ High Risk</span>' : ''}
+                            </div>
+                            <button onclick="downloadResult(${node.id})" style="background: #1a1f35; border: 1px solid #1a1f35; color: #10b981; padding: 6px 12px; border-radius: 6px; font-size: 12px; cursor: pointer;">Download</button>
+                        </div>
+                    `).join('');
+                    recentOpsEl.className = '';
+                }
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+            }
+        }
+
+        async function loadHistory() {
+            try {
+                const response = await fetch(`${API_URL}/nodes`);
+                const nodes = await response.json();
+                
+                const tbody = document.getElementById('history-table-body');
+                if (nodes.length === 0) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="7" style="text-align: center; padding: 60px 20px; color: #6b7280;">
+                                No history records found in the database.
+                            </td>
+                        </tr>
+                    `;
+                } else {
+                    tbody.innerHTML = nodes.map((node, index) => `
+                        <tr>
+                            <td>#${node.id}</td>
+                            <td>
+                                ${node.title || 'Untitled'}
+                                ${node.riskLevel === 'high' ? '<span style="color: #fbbf24; margin-left: 8px;">⚠️</span>' : ''}
+                            </td>
+                            <td style="font-family: monospace; font-size: 12px; color: #6b7280;">${node.onionUrl ? node.onionUrl.substring(0, 40) + '...' : 'N/A'}</td>
+                            <td>${node.lastScan ? new Date(node.lastScan).toLocaleString() : 'N/A'}</td>
+                            <td>
+                                <span class="status-badge ${node.statusCode === 200 ? 'success' : 'pending'}">${node.statusCode === 200 ? 'COMPLETE' : 'PENDING'}</span>
+                                ${node.riskLevel === 'high' ? '<span class="status-badge" style="background: rgba(251, 191, 36, 0.1); color: #fbbf24; margin-left: 8px;">HIGH RISK</span>' : ''}
+                            </td>
+                            <td>
+                                <button class="action-btn" onclick="downloadResult(${node.id})" style="margin-right: 8px;">DOWNLOAD</button>
+                                <button class="action-btn" onclick="viewDetails(${node.id})">VIEW</button>
+                            </td>
+                            <td>
+                                <button class="action-btn" onclick="deleteHistory(${node.id})" style="background: #dc2626; border-color: #dc2626; color: white;">
+                                    <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                    </svg>
+                                </button>
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error loading history:', error);
+            }
+        }
+
+        function viewDetails(id) {
+            window.open(`${API_URL}/download/${id}`, '_blank');
+        }
+
+        async function deleteHistory(nodeId) {
+            if (!confirm('Are you sure you want to delete this scan from history?')) {
+                return;
+            }
+
+            try {
+                const id = parseInt(nodeId, 10);
+                if (isNaN(id)) {
+                    alert('Error: Invalid scan ID');
+                    return;
+                }
+
+                const response = await fetch(`${API_URL}/nodes/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+
+                const responseText = await response.text();
+                let data;
+                try {
+                    data = JSON.parse(responseText);
+                } catch (parseError) {
+                    throw new Error(`Server returned invalid JSON: ${responseText.substring(0, 100)}`);
+                }
+
+                if (!response.ok) {
+                    throw new Error(data.error || `HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                if (data.ok) {
+                    loadHistory();
+                    loadDashboard();
+                } else {
+                    alert(`Error: ${data.error || 'Unknown error'}`);
+                }
+            } catch (error) {
+                const errorMsg = error.message || 'Failed to delete scan';
+                alert(`Error: ${errorMsg}`);
+                console.error('Delete error:', error);
+            }
+        }
+
+        async function deleteAllHistory() {
+            if (!confirm('Are you sure you want to delete ALL scan history? This action cannot be undone.')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/nodes/all`, {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+
+                const responseText = await response.text();
+                let data;
+                try {
+                    data = JSON.parse(responseText);
+                } catch (parseError) {
+                    throw new Error(`Server returned invalid JSON: ${responseText.substring(0, 100)}`);
+                }
+
+                if (!response.ok) {
+                    throw new Error(data.error || `HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                if (data.ok) {
+                    alert('All history deleted successfully');
+                    loadHistory();
+                    loadDashboard();
+                } else {
+                    alert(`Error: ${data.error || 'Unknown error'}`);
+                }
+            } catch (error) {
+                const errorMsg = error.message || 'Failed to delete history';
+                alert(`Error: ${errorMsg}`);
+                console.error('Delete all error:', error);
+            }
+        }
+
+        // Initialize
+        loadDashboard();
+        updateSlider(0, 1);
+        
+        // STEP 6: Real-time dashboard update (poll every 5-10 seconds)
+        setInterval(() => {
+            loadDashboard();
+        }, 8000); // Update every 8 seconds
+        
+        // Check Tor status on load
+        fetch(`${API_URL}/tor/verify`)
+            .then(res => res.json())
+            .then(status => {
+                if (!status.torWorking) {
+                    console.warn('⚠️ Tor is not working:', status.message);
+                }
+            })
+            .catch(err => console.warn('Tor check failed:', err));
+    </script>
+</body>
+</html>

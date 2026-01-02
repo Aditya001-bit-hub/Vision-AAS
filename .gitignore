@@ -1,0 +1,28 @@
+# Node
+node_modules/
+
+# Build outputs
+dist/
+build/
+
+# Coverage
+coverage/
+
+# Environment files
+.env
+
+# macOS
+.DS_Store
+
+# VS Code settings
+.vscode/
+
+# Logs
+*.log
+
+# Storage/uploads
+storage/uploads/
+
+# DB
+*.sqlite
+*.sqlite3
